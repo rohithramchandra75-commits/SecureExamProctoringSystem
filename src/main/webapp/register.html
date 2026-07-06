@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Registration</title>
+
+<link rel="stylesheet" href="css/register.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="register-box">
+
+        <h2>Secure Online Exam System</h2>
+
+        <h3>Student Registration</h3>
+
+        <form action="RegisterServlet" method="post" id="registerForm">
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text"
+                       name="fullName"
+                       id="fullName"
+                       placeholder="Enter Full Name"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email"
+                       name="email"
+                       id="email"
+                       placeholder="Enter Email"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password"
+                       name="password"
+                       id="password"
+                       placeholder="Enter Password"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password"
+                       id="confirmPassword"
+                       placeholder="Confirm Password"
+                       required>
+            </div>
+
+            <input type="hidden"
+                   name="role"
+                   value="STUDENT">
+
+            <button type="submit">
+                Register
+            </button>
+
+        </form>
+
+        <p>
+
+Already have an account?
+
+<a href="login.html">
+
+Login Here
+
+</a>
+
+        </p>
+
+    </div>
+
+</div>
+
+<script src="js/register.js"></script>
+
+</body>
+</html>

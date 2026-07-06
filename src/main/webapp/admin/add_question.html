@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Add Question</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#eef2f7;
+display:flex;
+min-height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+width:250px;
+background:#1e293b;
+color:white;
+padding:25px;
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:35px;
+}
+
+.sidebar a{
+display:block;
+padding:15px;
+margin-bottom:12px;
+text-decoration:none;
+color:white;
+border-radius:8px;
+transition:.3s;
+}
+
+.sidebar a:hover{
+background:#2563eb;
+}
+
+.sidebar i{
+width:25px;
+}
+
+/* Main */
+
+.main{
+flex:1;
+padding:40px;
+}
+
+.header{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+margin-bottom:25px;
+}
+
+.header h1{
+color:#2563eb;
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+max-width:900px;
+margin:auto;
+}
+
+.card h2{
+margin-bottom:25px;
+color:#1e293b;
+}
+
+.form-group{
+margin-bottom:18px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+font-weight:600;
+}
+
+input,
+textarea,
+select{
+
+width:100%;
+
+padding:12px;
+
+font-size:16px;
+
+border:1px solid #d1d5db;
+
+border-radius:8px;
+
+transition:.3s;
+
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+outline:none;
+
+border-color:#2563eb;
+
+box-shadow:0 0 8px rgba(37,99,235,.25);
+
+}
+
+textarea{
+
+resize:vertical;
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+background:#2563eb;
+
+border:none;
+
+color:white;
+
+font-size:17px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#1d4ed8;
+
+transform:translateY(-2px);
+
+}
+
+.footer{
+
+margin-top:25px;
+
+text-align:center;
+
+color:gray;
+
+}
+
+@media(max-width:900px){
+
+body{
+
+flex-direction:column;
+
+}
+
+.sidebar{
+
+width:100%;
+
+}
+
+.main{
+
+padding:20px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>
+
+<i class="fa-solid fa-user-shield"></i>
+
+Admin Panel
+
+</h2>
+
+<a href="dashboard.html">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+<a href="create_exam.html">
+
+<i class="fa-solid fa-file-circle-plus"></i>
+
+Create Exam
+
+</a>
+
+<a href="view_exam.html">
+
+<i class="fa-solid fa-book"></i>
+
+View Exams
+
+</a>
+
+<a href="add_question.html">
+
+<i class="fa-solid fa-circle-question"></i>
+
+Add Question
+
+</a>
+
+<a href="view_questions.html">
+
+<i class="fa-solid fa-list"></i>
+
+View Questions
+
+</a>
+
+<a href="../AnalyticsServlet">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Analytics
+
+</a>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+
+<h1>
+
+Add Question to Examination
+
+</h1>
+
+</div>
+
+<div class="card">
+
+<h2>
+
+Question Details
+
+</h2>
+
+<form action="../AddQuestionServlet" method="post">
+
+<div class="form-group">
+
+<label>Select Examination</label>
+
+<select
+id="examId"
+name="examId"
+required>
+
+<option value="">
+
+Loading Examinations...
+
+</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Question</label>
+
+<textarea
+name="question"
+rows="4"
+placeholder="Enter Question"
+required></textarea>
+
+</div>
+
+<div class="form-group">
+
+<label>Option 1</label>
+
+<input
+type="text"
+name="option1"
+placeholder="Enter Option 1"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Option 2</label>
+
+<input
+type="text"
+name="option2"
+placeholder="Enter Option 2"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Option 3</label>
+
+<input
+type="text"
+name="option3"
+placeholder="Enter Option 3"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Option 4</label>
+
+<input
+type="text"
+name="option4"
+placeholder="Enter Option 4"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Correct Answer</label>
+
+<input
+type="text"
+name="correctAnswer"
+placeholder="Enter Correct Answer"
+required>
+
+</div>
+
+<button type="submit">
+
+<i class="fa-solid fa-plus"></i>
+
+Add Question
+
+</button>
+
+</form>
+
+<div class="footer">
+
+Secure Online Exam & Proctoring System
+
+</div>
+
+</div>
+
+</div>
+
+<script src="../js/addQuestion.js"></script>
+
+</body>
+
+</html>

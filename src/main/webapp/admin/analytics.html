@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Analytics Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+
+margin:0;
+
+font-family:Arial;
+
+background:#eef2f7;
+
+}
+
+header{
+
+background:#0d6efd;
+
+padding:20px;
+
+color:white;
+
+text-align:center;
+
+}
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:20px;
+
+padding:20px;
+
+}
+
+.card{
+
+background:white;
+
+padding:25px;
+
+border-radius:10px;
+
+box-shadow:0 0 10px lightgray;
+
+text-align:center;
+
+}
+
+.card h2{
+
+font-size:35px;
+
+color:#0d6efd;
+
+}
+
+.graph{
+
+margin:20px;
+
+padding:20px;
+
+background:white;
+
+border-radius:10px;
+
+box-shadow:0 0 10px lightgray;
+
+}
+
+button{
+
+padding:12px 30px;
+
+background:#0d6efd;
+
+color:white;
+
+border:none;
+
+cursor:pointer;
+
+border-radius:5px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Analytics Dashboard</h1>
+
+</header>
+
+<div class="cards">
+
+<div class="card">
+
+<h2 id="students">0</h2>
+
+<p>Total Students</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="exams">0</h2>
+
+<p>Total Exams</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="questions">0</h2>
+
+<p>Total Questions</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="results">0</h2>
+
+<p>Results Published</p>
+
+</div>
+
+</div>
+
+<div class="graph">
+
+<canvas id="passChart"></canvas>
+
+</div>
+
+<div class="graph">
+
+<canvas id="examChart"></canvas>
+
+</div>
+
+<br>
+
+<center>
+
+<a href="dashboard.html">
+
+<button>
+
+Back To Dashboard
+
+</button>
+
+</a>
+
+</center>
+
+<script src="../js/analytics.js"></script>
+
+</body>
+
+</html>
